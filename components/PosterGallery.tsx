@@ -54,7 +54,7 @@ export default function PosterGallery() {
             <button
               type="button"
               onClick={() => setIdx(i)}
-              className="group relative block aspect-square w-full overflow-hidden rounded-2xl ring-1 ring-white/10 transition duration-500 hover:-translate-y-1 hover:ring-2 hover:[--tw-ring-color:var(--c)]"
+              className="group relative isolate block aspect-square w-full transform-gpu overflow-hidden rounded-2xl ring-1 ring-white/10 transition duration-500 hover:-translate-y-1 hover:ring-2 hover:[--tw-ring-color:var(--c)]"
               style={{ "--c": p.color } as React.CSSProperties}
             >
               <Image

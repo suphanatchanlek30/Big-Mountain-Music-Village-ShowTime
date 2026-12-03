@@ -22,7 +22,7 @@ export default function Home() {
         <Reveal>
           <Link
             href="/map"
-            className="group relative grid overflow-hidden rounded-3xl bg-[#86d61a] ring-1 ring-white/10 md:grid-cols-[1.1fr_1fr]"
+            className="group relative isolate grid transform-gpu overflow-hidden rounded-3xl bg-[#86d61a] ring-1 ring-white/10 md:grid-cols-[1.1fr_1fr]"
           >
             <div className="relative z-[2] p-7 text-night sm:p-10 lg:p-14">
               <p className="font-display text-sm font-bold uppercase tracking-[0.3em] text-night/70">Festival map</p>
@@ -38,7 +38,7 @@ export default function Home() {
                 เปิดแผนผัง <IconArrowRight width={18} />
               </span>
             </div>
-            <div className="relative h-64 md:h-auto">
+            <div className="relative h-64 overflow-hidden md:h-auto">
               <Image
                 src="/posters/map.jpg"
                 alt="แผนผังงาน Big Mountain Village"
@@ -46,7 +46,7 @@ export default function Home() {
                 sizes="(min-width: 768px) 45vw, 100vw"
                 className="object-cover object-[50%_30%] transition duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#86d61a] via-[#86d61a]/30 to-transparent md:via-transparent" />
+              <div className="absolute inset-y-0 -left-px right-0 bg-gradient-to-r from-[#86d61a] via-[#86d61a]/30 to-transparent md:w-2/5 md:via-[#86d61a]/40" />
             </div>
           </Link>
         </Reveal>
