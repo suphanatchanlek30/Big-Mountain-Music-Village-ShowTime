@@ -5,14 +5,16 @@ import type { NextConfig } from "next";
 //   (nonces would force every page to be dynamic). No 'unsafe-eval' in production.
 // - data:/blob: images are needed for the PNG export (html-to-image).
 // - frame-ancestors 'none' stops other sites from embedding / reframing this site.
+// - Vercel Web Analytics / Speed Insights load and report via same-origin /_vercel/* in production;
+//   only the local debug build pulls the script from va.vercel-scripts.com.
 const isDev = process.env.NODE_ENV !== "production";
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  `connect-src 'self'${isDev ? " ws:" : ""}`,
+  `connect-src 'self'${isDev ? " ws: https://va.vercel-scripts.com" : ""}`,
   "media-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
