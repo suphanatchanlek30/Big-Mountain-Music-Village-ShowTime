@@ -43,6 +43,14 @@ export default function Footer() {
           </ul>
         </div>
       </div>
+      <div className="mx-auto mt-10 max-w-7xl px-4 sm:px-6 lg:px-8">
+        <p className="border-t border-white/8 pt-6 pr-28 text-xs leading-relaxed text-mute sm:pr-40">
+          Made by Suphanat · มีข้อเสนอแนะหรือพบปัญหา ติดต่อ{" "}
+          <a className="underline-offset-2 hover:text-lime hover:underline" href="mailto:suphanatchanlek@gmail.com">
+            suphanatchanlek@gmail.com
+          </a>
+        </p>
+      </div>
     </footer>
   );
 }
