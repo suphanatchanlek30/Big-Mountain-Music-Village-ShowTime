@@ -6,6 +6,7 @@ import { ARTISTS, spotifySearch, STAGE_MAP, youtubeSearch } from "@/lib/artists"
 import { slotStatus, useNow } from "@/lib/time";
 import { Avatar, StageChip, StarButton, stageVars, Time } from "./bits";
 import { IconDownload, IconSpotify, IconYoutube } from "./icons";
+import SaveButton from "@/components/SaveButton";
 
 export default function ArtistDetail({ slug }: { slug: string }) {
   const a = ARTISTS.get(slug)!;
@@ -71,9 +72,9 @@ export default function ArtistDetail({ slug }: { slug: string }) {
           <a href={youtubeSearch(a.name)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-3 font-bold hover:bg-white/15">
             <IconYoutube /> ค้นหาใน YouTube
           </a>
-          <a href={stage.poster} download={`bmv-${stage.id}-showtime.jpg`} className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 font-semibold hover:border-white/40">
+          <SaveButton src={stage.poster} filename={`bmv-${stage.id}-showtime.jpg`} className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 font-semibold hover:border-white/40">
             <IconDownload width={18} /> โปสเตอร์ {stage.name}
-          </a>
+          </SaveButton>
         </div>
         {a.imageCredit && <p className="mt-6 text-xs text-mute">ภาพ: {a.imageCredit}</p>}
       </div>

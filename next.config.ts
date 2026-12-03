@@ -14,7 +14,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  `connect-src 'self'${isDev ? " ws: https://va.vercel-scripts.com" : ""}`,
+  `connect-src 'self' data: blob:${isDev ? " ws: https://va.vercel-scripts.com" : ""}`,
   "media-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",

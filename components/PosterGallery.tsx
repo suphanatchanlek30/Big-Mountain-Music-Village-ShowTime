@@ -6,6 +6,7 @@ import { STAGES } from "@/data/lineup";
 import { IconChevron, IconClose, IconDownload } from "./icons";
 import Reveal from "./Reveal";
 import ZoomableImage from "./ZoomableImage";
+import SaveButton from "@/components/SaveButton";
 
 const POSTERS = [
   ...STAGES.map((s) => ({ src: s.poster, title: `Showtime ${s.name}`, file: `bmv-${s.id}-showtime.jpg`, w: 1280, h: 1280, color: s.color })),
@@ -82,13 +83,9 @@ export default function PosterGallery() {
                 <IconClose />
               </button>
               <p className="min-w-0 flex-1 truncate font-display text-lg font-bold">{cur.title}</p>
-              <a
-                href={cur.src}
-                download={cur.file}
-                className="inline-flex items-center gap-2 rounded-full bg-lime px-4 py-2.5 font-display text-sm font-bold text-night hover:brightness-110"
-              >
+              <SaveButton src={cur.src} filename={cur.file} className="inline-flex items-center gap-2 rounded-full bg-lime px-4 py-2.5 font-display text-sm font-bold text-night hover:brightness-110">
                 <IconDownload width={18} /> ดาวน์โหลด
-              </a>
+              </SaveButton>
             </div>
             <div className="relative flex min-h-0 flex-1 items-center justify-center px-2 pb-4 sm:px-16">
               <button

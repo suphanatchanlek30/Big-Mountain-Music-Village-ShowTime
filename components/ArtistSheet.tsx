@@ -9,6 +9,7 @@ import { slotStatus, useNow } from "@/lib/time";
 import { Avatar, StageChip, StarButton, stageVars, Time } from "./bits";
 import { IconArrowRight, IconClose, IconDownload, IconSpotify, IconYoutube } from "./icons";
 import type { SheetTarget } from "./UIProvider";
+import SaveButton from "@/components/SaveButton";
 
 export default function ArtistSheet({ target, onClose }: { target: SheetTarget | null; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -177,13 +178,9 @@ export default function ArtistSheet({ target, onClose }: { target: SheetTarget |
                     หน้าศิลปิน <IconArrowRight width={16} />
                   </Link>
                 )}
-                <a
-                  href={stage.poster}
-                  download={`bmv-${stage.id}-showtime.jpg`}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-2xl border border-white/12 px-4 py-3 text-sm font-semibold hover:border-white/30"
-                >
+                <SaveButton src={stage.poster} filename={`bmv-${stage.id}-showtime.jpg`} className="flex flex-1 items-center justify-center gap-2 rounded-2xl border border-white/12 px-4 py-3 text-sm font-semibold hover:border-white/30">
                   <IconDownload width={16} /> โปสเตอร์ {stage.name}
-                </a>
+                </SaveButton>
               </div>
               {artist?.imageCredit && <p className="mt-4 text-xs text-mute">ภาพ: {artist.imageCredit}</p>}
             </div>

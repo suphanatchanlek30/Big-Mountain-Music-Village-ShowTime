@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { IconDownload } from "@/components/icons";
 import ZoomableImage from "@/components/ZoomableImage";
 import { STAGES } from "@/data/lineup";
+import SaveButton from "@/components/SaveButton";
 
 export const metadata: Metadata = {
   title: "แผนผังงาน",
@@ -26,9 +27,9 @@ export default function Page() {
           <h1 className="mt-2 font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">แผนผังงาน</h1>
           <p className="mt-2 text-mute">ฟาร์มโชคชัย 3 · ถ.ธนะรัชต์ · ใช้นิ้วถ่างหรือดับเบิลคลิกเพื่อซูม</p>
         </div>
-        <a href="/posters/map.jpg" download="bmv-map.jpg" className="inline-flex items-center gap-2 rounded-full bg-lime px-5 py-3 font-display font-bold text-night">
+        <SaveButton src="/posters/map.jpg" filename="bmv-map.jpg" className="inline-flex items-center gap-2 rounded-full bg-lime px-5 py-3 font-display font-bold text-night">
           <IconDownload width={18} /> ดาวน์โหลดแผนผัง
-        </a>
+        </SaveButton>
       </div>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_340px]">

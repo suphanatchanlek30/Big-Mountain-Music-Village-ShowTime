@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { EVENT, toMinutes, type DayId, type Performance } from "@/data/lineup";
 import { PERF_MAP, slugify, STAGE_MAP } from "@/lib/artists";
 import { findClashes, parseShared, setPlan, sortPerformances, usePlan } from "@/lib/plan";
+import { saveImage } from "@/lib/save";
 import { slotStatus, useNow } from "@/lib/time";
 import { showTitle, StageChip, StarButton } from "./bits";
 import ExportCard, { type ExportFormat } from "./ExportCard";
@@ -15,7 +16,7 @@ import { useUI } from "./UIProvider";
 export default function MyPlan() {
   const own = usePlan();
   const now = useNow();
-  const { toast, openSheet } = useUI();
+  const { toast, openSheet, showSave } = useUI();
   const [shared, setShared] = useState<string[] | null>(null);
   const [day, setDay] = useState<DayId>("sat");
   const [format, setFormat] = useState<ExportFormat>("story");
@@ -48,15 +49,24 @@ export default function MyPlan() {
   async function download() {
     if (!exportRef.current || !dayItems.length) return;
     setBusy(true);
+    const filename = `bmv-my-showtime-${day}-${format}.png`;
     try {
       const { toPng } = await import("html-to-image");
       await document.fonts.ready;
-      const url = await toPng(exportRef.current, { pixelRatio: 2, cacheBust: true, backgroundColor: "#0a0d1b" });
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `bmv-my-showtime-${day}-${format}.png`;
-      a.click();
-      toast("ดาวน์โหลดรูปแล้ว");
+      await Promise.all(
+        [...exportRef.current.querySelectorAll("img")].map((img) =>
+          img.complete ? img.decode().catch(() => {}) : new Promise((r) => img.addEventListener("load", r, { once: true })),
+        ),
+      );
+      const opts = { pixelRatio: 2, cacheBust: true, backgroundColor: "#0a0d1b" };
+      // Safari often omits embedded images/fonts on the first pass; render once to warm up.
+      await toPng(exportRef.current, opts);
+      const dataUrl = await toPng(exportRef.current, opts);
+      const blob = await (await fetch(dataUrl)).blob();
+      const r = await saveImage(blob, filename);
+      if (r === "downloaded") toast("ดาวน์โหลดรูปแล้ว");
+      if (r === "shared") toast("บันทึกรูปแล้ว");
+      if (r === "preview") showSave({ src: dataUrl, filename });
     } catch {
       toast("สร้างรูปไม่สำเร็จ ลองอีกครั้ง");
     } finally {

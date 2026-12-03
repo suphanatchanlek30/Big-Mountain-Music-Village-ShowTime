@@ -9,6 +9,7 @@ import { stageVars } from "./bits";
 import { IconClose, IconDownload, IconGrid, IconList, IconSearch } from "./icons";
 import StageBoard from "./StageBoard";
 import TimelineGrid from "./TimelineGrid";
+import SaveButton from "@/components/SaveButton";
 
 type StageFilter = "all" | StageId;
 type View = "list" | "timeline";
@@ -84,13 +85,9 @@ export default function Showtime() {
             </p>
           </div>
           {single && (
-            <a
-              href={single.poster}
-              download={`bmv-${single.id}-showtime.jpg`}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-sm font-semibold transition hover:border-white/40"
-            >
+            <SaveButton src={single.poster} filename={`bmv-${single.id}-showtime.jpg`} className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-sm font-semibold transition hover:border-white/40">
               <IconDownload width={18} /> ดาวน์โหลดโปสเตอร์ {single.name}
-            </a>
+            </SaveButton>
           )}
         </div>
       </div>
@@ -211,7 +208,7 @@ export default function Showtime() {
         ) : (
           <>
             <p className="mb-3 text-sm text-mute">
-              {EVENT.dayLabel[day].th} · เลื่อนซ้าย–ขวาเพื่อดูทุกเวที · กรอบสีเขียว = อยู่ในตารางของฉัน
+              {EVENT.dayLabel[day].th} · เลื่อนซ้าย–ขวาเพื่อดูทุกเวที · กด ★ ที่มุมบล็อกเพื่อเพิ่มลงตารางของฉัน
             </p>
             <TimelineGrid day={day} slots={daySlots} now={now} />
           </>

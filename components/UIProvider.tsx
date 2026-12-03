@@ -2,12 +2,14 @@
 
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
 import ArtistSheet from "./ArtistSheet";
+import SaveSheet, { type SaveTarget } from "./SaveSheet";
 
 export type SheetTarget = { kind: "artist"; slug: string } | { kind: "slot"; id: string };
 
 interface UI {
   openSheet: (t: SheetTarget) => void;
   toast: (msg: string) => void;
+  showSave: (t: SaveTarget) => void;
 }
 
 const Ctx = createContext<UI | null>(null);
@@ -20,6 +22,7 @@ export function useUI() {
 
 export default function UIProvider({ children }: { children: ReactNode }) {
   const [target, setTarget] = useState<SheetTarget | null>(null);
+  const [save, setSave] = useState<SaveTarget | null>(null);
   const [toastMsg, setToastMsg] = useState<{ id: number; msg: string } | null>(null);
   const timer = useRef<number | undefined>(undefined);
 
@@ -29,12 +32,13 @@ export default function UIProvider({ children }: { children: ReactNode }) {
     timer.current = window.setTimeout(() => setToastMsg(null), 2200);
   }, []);
 
-  const value = useMemo<UI>(() => ({ openSheet: setTarget, toast }), [toast]);
+  const value = useMemo<UI>(() => ({ openSheet: setTarget, toast, showSave: setSave }), [toast]);
 
   return (
     <Ctx.Provider value={value}>
       {children}
       <ArtistSheet target={target} onClose={() => setTarget(null)} />
+      <SaveSheet target={save} onClose={() => setSave(null)} />
       <div
         aria-live="polite"
         className="pointer-events-none fixed inset-x-0 bottom-24 z-[70] flex justify-center px-4 md:bottom-8"

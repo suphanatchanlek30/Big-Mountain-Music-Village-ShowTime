@@ -62,7 +62,15 @@ export function Avatar({ artist, size = 64, stageId }: { artist: Artist; size?: 
   );
 }
 
-export function StarButton({ perf, className = "" }: { perf: Performance; className?: string }) {
+export function StarButton({
+  perf,
+  className = "",
+  size = "md",
+}: {
+  perf: Performance;
+  className?: string;
+  size?: "sm" | "md";
+}) {
   const plan = usePlan();
   const { toast } = useUI();
   const [bump, setBump] = useState(0);
@@ -78,11 +86,11 @@ export function StarButton({ perf, className = "" }: { perf: Performance; classN
       }}
       aria-pressed={active}
       aria-label={active ? `นำ ${perf.title} ออกจากตารางของฉัน` : `เพิ่ม ${perf.title} ลงตารางของฉัน`}
-      className={`grid size-11 shrink-0 place-items-center rounded-full transition-colors ${
+      className={`grid shrink-0 place-items-center rounded-full transition-colors ${size === "sm" ? "size-9" : "size-11"} ${
         active ? "text-lime" : "text-white/45 hover:bg-white/10 hover:text-white"
       } ${className}`}
     >
-      <IconStar key={bump} filled={active} width={22} height={22} className={bump ? "animate-pop" : ""} />
+      <IconStar key={bump} filled={active} width={size === "sm" ? 18 : 22} height={size === "sm" ? 18 : 22} className={bump ? "animate-pop" : ""} />
     </button>
   );
 }

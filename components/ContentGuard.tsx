@@ -10,7 +10,8 @@ import { useEffect } from "react";
  */
 export default function ContentGuard() {
   useEffect(() => {
-    const isImg = (t: EventTarget | null) => t instanceof HTMLImageElement || (t instanceof Element && !!t.closest("picture"));
+    const isImg = (t: EventTarget | null) =>
+      t instanceof HTMLImageElement && !t.classList.contains("savable") && !t.closest("dialog, [data-savable]");
     const onMenu = (e: MouseEvent) => {
       if (isImg(e.target)) e.preventDefault();
     };

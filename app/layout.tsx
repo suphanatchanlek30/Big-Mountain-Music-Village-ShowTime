@@ -6,6 +6,7 @@ import BottomNav from "@/components/BottomNav";
 import ContentGuard from "@/components/ContentGuard";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import InAppNotice from "@/components/InAppNotice";
 import UIProvider from "@/components/UIProvider";
 import "./globals.css";
 
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="th" className={`${chakra.variable} ${plex.variable} antialiased`}>
       <body className="min-h-dvh">
         <UIProvider>
+          <InAppNotice />
           <Header />
           <main>{children}</main>
           <Footer />
