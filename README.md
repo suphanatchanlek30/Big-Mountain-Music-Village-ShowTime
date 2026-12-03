@@ -17,6 +17,10 @@
 - โปสเตอร์ต้นฉบับซูมและดาวน์โหลดได้ และแผนผังงานแบบซูมได้
 - Responsive เต็มรูปแบบ ใช้งานบนมือถือกลางงานได้สะดวก
 
+## License
+
+All rights reserved — ดูไฟล์ [LICENSE](LICENSE) ห้ามคัดลอกหรือนำโค้ดไปใช้โดยไม่ได้รับอนุญาต
+
 ## Tech stack
 
 - Next.js 16 (App Router) + TypeScript

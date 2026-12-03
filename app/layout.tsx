@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Chakra_Petch, IBM_Plex_Sans_Thai } from "next/font/google";
 import BottomNav from "@/components/BottomNav";
+import ContentGuard from "@/components/ContentGuard";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import UIProvider from "@/components/UIProvider";
@@ -19,7 +20,12 @@ const plex = IBM_Plex_Sans_Thai({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ??
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : "http://localhost:3000"),
+  ),
   title: {
     default: "BMV Showtime — ตารางเวลาแสดง Big Mountain Village 2026",
     template: "%s · BMV Showtime",
@@ -51,6 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main>{children}</main>
           <Footer />
           <BottomNav />
+          <ContentGuard />
         </UIProvider>
       </body>
     </html>
