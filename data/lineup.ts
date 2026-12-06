@@ -48,7 +48,7 @@ export const EVENT = {
     special: "Special Cow 2,100.- (ขายถึง 11 ธ.ค. 69)",
     regular: "ราคาปกติ 2,500.-",
     links: [
-      { label: "Ticketier", url: "https://www.ticketier.com/events/bigmountainvillagesmartpay" },
+      { label: "Ticketier", url: "https://www.ticketier.com/events/bigmountainvillage" },
     ],
   },
 } as const;
