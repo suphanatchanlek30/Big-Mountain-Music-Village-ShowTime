@@ -5,7 +5,7 @@
 
 > ⚠️ เว็บไซต์แฟนเมด ไม่ใช่เว็บไซต์ทางการของผู้จัดงาน ข้อมูลอ้างอิงจากโปสเตอร์ที่ประกาศ อาจมีการเปลี่ยนแปลง
 > ภาพโปสเตอร์ โลโก้ และมาสคอตเป็นลิขสิทธิ์ของผู้จัดงาน
-> ซื้อบัตรทางการ: https://www.ticketier.com/events/bigmountainvillagesmartpay
+> ซื้อบัตรทางการ: https://www.ticketier.com/events/bigmountainvillage
 
 ## ฟีเจอร์
 
