@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL ??
       (process.env.VERCEL_PROJECT_PRODUCTION_URL
         ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-        : "http://localhost:3000"),
+        : "https://big-mountain-music-village-showtime.vercel.app"),
   ),
   title: {
     default: "BMV Showtime — ตารางเวลาแสดง Big Mountain Village 2026",
@@ -35,12 +35,33 @@ export const metadata: Metadata = {
   },
   description:
     "ตาราง Showtime ทุกเวที หมู่ 1–5 และ Silence Disco ของ Big Mountain Village 12–13 ธ.ค. 2569 ฟาร์มโชคชัย 3 จัดตารางของคุณเอง เช็กเวลาชน และดาวน์โหลดรูปตาราง",
+  applicationName: "BMV Showtime",
+  authors: [{ name: "BMV Showtime" }],
+  creator: "BMV Showtime",
+  keywords: [
+    "Big Mountain Village 2026",
+    "Big Mountain Village Showtime",
+    "ตารางคอนเสิร์ต Big Mountain",
+    "ตารางศิลปิน Big Mountain Village",
+    "Big Mountain Village 2569",
+    "ฟาร์มโชคชัย 3",
+  ],
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
   openGraph: {
     title: "BMV Showtime — ตารางเวลาแสดง Big Mountain Village 2026",
     description: "ดูตารางทุกเวที จัดตารางของคุณเอง และดาวน์โหลดรูปตารางแบบคมชัด",
     images: [{ url: "/posters/showtime.jpg", width: 1280, height: 1280 }],
     locale: "th_TH",
     type: "website",
+    url: "/",
+    siteName: "BMV Showtime",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "BMV Showtime — ตารางเวลาแสดง Big Mountain Village 2026",
+    description: "เช็กตารางทุกเวที เลือกศิลปินที่ชอบ และจัดตารางดูคอนเสิร์ตของคุณเอง",
+    images: ["/posters/showtime.jpg"],
   },
 };
 

@@ -5,6 +5,13 @@ import { ARTIST_LIST } from "@/lib/artists";
 export const metadata: Metadata = {
   title: "ศิลปินทั้งหมด",
   description: `รายชื่อศิลปินทั้ง ${ARTIST_LIST.length} รายใน Big Mountain Village 2026 พร้อมเวลาและเวที`,
+  alternates: { canonical: "/artists" },
+  openGraph: {
+    title: "ศิลปินทั้งหมดใน Big Mountain Village 2026",
+    description: `ค้นหาเวลาและเวทีของศิลปินทั้ง ${ARTIST_LIST.length} รายในงาน Big Mountain Village 2026`,
+    url: "/artists",
+    type: "website",
+  },
 };
 
 export default function Page() {

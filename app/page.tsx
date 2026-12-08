@@ -7,15 +7,128 @@ import PosterGallery from "@/components/PosterGallery";
 import Reveal from "@/components/Reveal";
 import Showtime from "@/components/Showtime";
 import { IconArrowRight } from "@/components/icons";
+import { ARTIST_LIST } from "@/lib/artists";
+import { EVENT, PERFORMANCES, STAGES } from "@/data/lineup";
+
+const siteUrl = "https://big-mountain-music-village-showtime.vercel.app";
+
+const FAQS = [
+  {
+    question: "Big Mountain Village 2026 จัดวันไหนและที่ไหน?",
+    answer: "งานจัดวันเสาร์ที่ 12 และวันอาทิตย์ที่ 13 ธันวาคม 2569 ที่ฟาร์มโชคชัย 3 จังหวัดนครราชสีมา",
+  },
+  {
+    question: "ในเว็บมีตารางเวทีอะไรบ้าง?",
+    answer: "มีตารางหมู่ 1, หมู่ 2, หมู่ 3, หมู่ 4, หมู่ 5 และ Silence Disco พร้อมเวลาเริ่ม–จบของแต่ละช่วงการแสดง",
+  },
+  {
+    question: "จัดตารางดูศิลปินของตัวเองได้ไหม?",
+    answer: "ได้ กดเครื่องหมายดาวที่ศิลปินหรือช่วงการแสดงเพื่อเพิ่มลงตารางของฉัน จากนั้นแชร์ลิงก์หรือดาวน์โหลดเป็นรูปได้",
+  },
+  {
+    question: "ข้อมูลเวลาแสดงเป็นข้อมูลทางการหรือไม่?",
+    answer: "เว็บนี้เป็นแฟนเมดและเรียบเรียงจากโปสเตอร์ที่ประกาศ เวลาอาจเปลี่ยนแปลง ควรตรวจสอบประกาศจากผู้จัดงานอีกครั้งก่อนเดินทาง",
+  },
+];
+
+function EventStructuredData() {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "MusicEvent",
+    name: "Pepsi presents Big Mountain Village 2026",
+    description:
+      "ตารางคอนเสิร์ตและเวลาแสดง Big Mountain Village 2026 ครบทุกเวที พร้อมเครื่องมือจัดตารางดูศิลปินที่ชอบ",
+    url: siteUrl,
+    image: `${siteUrl}/posters/welcome.jpg`,
+    startDate: `${EVENT.dates.sat}T13:30:00+07:00`,
+    endDate: `${EVENT.dates.sun}T00:30:00+07:00`,
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    location: {
+      "@type": "Place",
+      name: EVENT.venue,
+      address: { "@type": "PostalAddress", addressCountry: "TH" },
+    },
+    performer: ARTIST_LIST.slice(0, 40).map((artist) => ({
+      "@type": "MusicGroup",
+      name: artist.name,
+      url: `${siteUrl}/artists/${encodeURIComponent(artist.slug)}`,
+    })),
+    organizer: { "@type": "Organization", name: "Big Mountain Village" },
+    offers: { "@type": "Offer", url: EVENT.tickets.links[0].url, availability: "https://schema.org/InStock" },
+  };
+
+  const website = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "BMV Showtime",
+    url: siteUrl,
+    inLanguage: "th-TH",
+    description: "เว็บช่วยดูตาราง Big Mountain Village และจัดตารางดูศิลปินที่ชอบ",
+    potentialAction: {
+      "@type": "SearchAction",
+      target: `${siteUrl}/?q={search_term_string}`,
+      "query-input": "required name=search_term_string",
+    },
+  };
+
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "หน้าหลัก", item: siteUrl },
+      { "@type": "ListItem", position: 2, name: "ตาราง Showtime", item: `${siteUrl}/#showtime` },
+    ],
+  };
+
+  const faq = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+
+  const graph = { "@context": "https://schema.org", "@graph": [data, website, breadcrumb, faq] };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }} />;
+}
 
 export default function Home() {
   return (
     <>
+      <EventStructuredData />
       <Billboard />
       <Marquee />
       <NowPlaying />
       <Showtime />
       <PosterGallery />
+
+      <section className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8" aria-labelledby="seo-intro-title">
+        <div className="max-w-3xl border-l-2 border-lime pl-5 sm:pl-7">
+          <h2 id="seo-intro-title" className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+            ตารางคอนเสิร์ต Big Mountain Village 2026 ครบทุกเวที
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-mute sm:text-lg">
+            ดูเวลาแสดงของศิลปินในงาน Big Mountain Village 2026 ที่ฟาร์มโชคชัย 3 ได้ในหน้าเดียว รวมเวทีหมู่ 1–5 และ Silence Disco เลือกวัน ค้นหาศิลปิน เช็กเวลาที่ชนกัน แล้วกดดาวเพื่อสร้าง “ตารางของฉัน” พร้อมแชร์ให้เพื่อนได้ทันที
+          </p>
+          <p className="mt-3 text-sm text-mute/80">
+            อัปเดตจากโปสเตอร์ที่ประกาศ · {STAGES.length} เวที · {PERFORMANCES.length} ช่วงการแสดง · {ARTIST_LIST.length} ศิลปินและกิจกรรม
+          </p>
+        </div>
+        <div className="mt-8 flex flex-wrap gap-2 text-sm">
+          <Link href="/showtime/sat" className="rounded-full border border-white/15 px-4 py-2 font-semibold transition hover:border-sat hover:text-sat">
+            ตารางวันเสาร์ 12 ธ.ค.
+          </Link>
+          <Link href="/showtime/sun" className="rounded-full border border-white/15 px-4 py-2 font-semibold transition hover:border-sun hover:text-sun">
+            ตารางวันอาทิตย์ 13 ธ.ค.
+          </Link>
+          <Link href="/artists" className="rounded-full border border-white/15 px-4 py-2 font-semibold transition hover:border-lime hover:text-lime">
+            ค้นหาศิลปินทั้งหมด
+          </Link>
+        </div>
+      </section>
 
       {/* map teaser */}
       <section className="mx-auto max-w-7xl px-4 pt-24 sm:px-6 lg:px-8">
@@ -50,6 +163,23 @@ export default function Home() {
             </div>
           </Link>
         </Reveal>
+      </section>
+
+      <section className="mx-auto max-w-4xl px-4 pb-10 pt-24 sm:px-6 lg:px-8" aria-labelledby="faq-title">
+        <p className="font-display text-sm font-semibold uppercase tracking-[0.3em] text-lime">Before you go</p>
+        <h2 id="faq-title" className="mt-2 font-display text-3xl font-bold sm:text-4xl">คำถามที่คนไปงานถามบ่อย</h2>
+        <div className="mt-6 divide-y divide-white/10 border-y border-white/10">
+          {FAQS.map((item) => (
+            <details key={item.question} className="group py-5">
+              <summary className="cursor-pointer list-none pr-8 font-semibold marker:hidden focus:outline-none focus-visible:text-lime">
+                <span className="relative block after:absolute after:right-0 after:top-1/2 after:text-2xl after:font-normal after:text-lime after:content-['+'] group-open:after:content-['−']">
+                  {item.question}
+                </span>
+              </summary>
+              <p className="mt-3 max-w-3xl leading-relaxed text-mute">{item.answer}</p>
+            </details>
+          ))}
+        </div>
       </section>
     </>
   );

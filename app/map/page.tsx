@@ -7,6 +7,14 @@ import SaveButton from "@/components/SaveButton";
 export const metadata: Metadata = {
   title: "แผนผังงาน",
   description: "แผนผัง Big Mountain Village 2026 ฟาร์มโชคชัย 3 — เวทีหมู่ 1–5 โซนอาหาร ห้องน้ำ ปฐมพยาบาล และลานจอดรถ",
+  alternates: { canonical: "/map" },
+  openGraph: {
+    title: "แผนผังงาน Big Mountain Village 2026",
+    description: "ดูตำแหน่งเวทีหมู่ 1–5, Silence Disco, จุดอาหาร ทางเข้า และที่จอดรถในฟาร์มโชคชัย 3",
+    url: "/map",
+    images: [{ url: "/posters/map.jpg" }],
+    type: "website",
+  },
 };
 
 const LEGEND = [

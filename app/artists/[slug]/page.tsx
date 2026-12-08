@@ -15,6 +15,14 @@ export async function generateMetadata({ params }: PageProps<"/artists/[slug]">)
   return {
     title: a.name,
     description: `${a.name} เล่นที่ ${STAGE_MAP[p.stage].name} เวลา ${p.start}–${p.end} น. ใน Big Mountain Village 2026`,
+    alternates: { canonical: `/artists/${a.slug}` },
+    openGraph: {
+      title: `${a.name} — เวลาแสดง Big Mountain Village 2026`,
+      description: `${a.name} ขึ้นเวที ${STAGE_MAP[p.stage].name} เวลา ${p.start}–${p.end} น. ดูรอบแสดงทั้งหมดและเพิ่มลงตารางของคุณ`,
+      url: `/artists/${a.slug}`,
+      images: a.image ? [{ url: a.image }] : [{ url: "/posters/showtime.jpg" }],
+      type: "website",
+    },
   };
 }
 
