@@ -14,6 +14,14 @@ const siteUrl = "https://big-mountain-music-village-showtime.vercel.app";
 
 const FAQS = [
   {
+    question: "ตารางบิ๊กเมาน์เท่น 2569 ดูได้ที่ไหน?",
+    answer: "ดูได้ในหน้านี้ มีเวลาแสดงของศิลปินในงานบิ๊กเมาน์เท่น วิลเลจ (Big Mountain Village หรือ BMV 2026) ครบทุกเวที แยกตามวันเสาร์และวันอาทิตย์",
+  },
+  {
+    question: "Big Mountain 2026 line up และ timetable มีให้ดูไหม?",
+    answer: "มี ดูไลน์อัพศิลปินทั้งหมดได้ที่หน้าศิลปิน และดู timetable รายเวทีได้ที่ตาราง Showtime",
+  },
+  {
     question: "Big Mountain Village 2026 จัดวันไหนและที่ไหน?",
     answer: "งานจัดวันเสาร์ที่ 12 และวันอาทิตย์ที่ 13 ธันวาคม 2569 ที่ฟาร์มโชคชัย 3 จังหวัดนครราชสีมา",
   },
@@ -37,6 +45,7 @@ function EventStructuredData() {
     "@context": "https://schema.org",
     "@type": "MusicEvent",
     name: "Pepsi presents Big Mountain Village 2026",
+    alternateName: ["Big Mountain 2026", "บิ๊กเมาน์เท่น 2569", "บิ๊กเมาน์เท่น วิลเลจ", "BMV 2026"],
     description:
       "ตารางคอนเสิร์ตและเวลาแสดง Big Mountain Village 2026 ครบทุกเวที พร้อมเครื่องมือจัดตารางดูศิลปินที่ชอบ",
     url: siteUrl,
@@ -116,6 +125,9 @@ export default function Home() {
           </h2>
           <p className="mt-4 text-base leading-relaxed text-mute sm:text-lg">
             ดูเวลาแสดงของศิลปินในงาน Big Mountain Village 2026 ที่ฟาร์มโชคชัย 3 ได้ในหน้าเดียว รวมเวทีหมู่ 1–5 และ Silence Disco เลือกวัน ค้นหาศิลปิน เช็กเวลาที่ชนกัน แล้วกดดาวเพื่อสร้าง “ตารางของฉัน” พร้อมแชร์ให้เพื่อนได้ทันที
+          </p>
+          <p className="mt-3 text-base leading-relaxed text-mute">
+            ใครค้นหา “ตารางบิ๊กเมาน์เท่น” (บางคนสะกดว่า บิ๊กเมาเท่น), ไลน์อัพ, ผังงาน หรือ Big Mountain 2026 timetable ของงาน BMV ที่เขาใหญ่ ดูรวมได้ที่เว็บนี้
           </p>
           <p className="mt-3 text-sm text-mute/80">
             อัปเดตจากโปสเตอร์ที่ประกาศ · {STAGES.length} เวที · {PERFORMANCES.length} ช่วงการแสดง · {ARTIST_LIST.length} ศิลปินและกิจกรรม

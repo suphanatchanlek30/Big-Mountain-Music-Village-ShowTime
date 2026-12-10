@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/showtime/[day]">)
   const label = EVENT.dayLabel[day].th;
   return {
     title: `ตาราง Big Mountain 2026 วัน${label}`,
-    description: `ตารางเวลาแสดง Big Mountain Village 2026 วัน${label} ครบทุกเวที ค้นหาศิลปินและวางแผนดูคอนเสิร์ตได้ในหน้าเดียว`,
+    description: `ตารางบิ๊กเมาน์เท่น 2569 (Big Mountain Village 2026) วัน${label} ครบทุกเวที ค้นหาศิลปินและวางแผนดูคอนเสิร์ตได้ในหน้าเดียว`,
     alternates: { canonical: `/showtime/${day}` },
     openGraph: {
       title: `ตารางคอนเสิร์ต Big Mountain Village — ${label}`,

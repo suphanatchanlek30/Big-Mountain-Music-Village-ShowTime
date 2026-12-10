@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/stages/[stage]/[d
   const stageInfo = STAGE_MAP[stage];
   return {
     title: `ตาราง Big Mountain 2026 ${stageInfo.name} วัน${EVENT.dayLabel[day].th}`,
-    description: `ตารางศิลปินและเวลาแสดงเวที${stageInfo.name} ใน Big Mountain Village 2026 วัน${EVENT.dayLabel[day].th}`,
+    description: `ตารางศิลปินและเวลาแสดงเวที${stageInfo.name} ในบิ๊กเมาน์เท่น 2569 (Big Mountain Village 2026) วัน${EVENT.dayLabel[day].th}`,
     alternates: { canonical: `/stages/${stage}/${day}` },
     openGraph: {
       title: `ตารางเวที${stageInfo.name} Big Mountain Village 2026`,
