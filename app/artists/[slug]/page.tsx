@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: PageProps<"/artists/[slug]">)
   if (!a) return {};
   const p = a.appearances[0];
   return {
-    title: a.name,
+    title: `${a.name} เล่นกี่โมง Big Mountain 2026`,
     description: `${a.name} เล่นที่ ${STAGE_MAP[p.stage].name} เวลา ${p.start}–${p.end} น. ใน Big Mountain Village 2026`,
     alternates: { canonical: `/artists/${a.slug}` },
     openGraph: {

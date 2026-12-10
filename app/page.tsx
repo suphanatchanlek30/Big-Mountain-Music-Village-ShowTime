@@ -8,7 +8,7 @@ import Reveal from "@/components/Reveal";
 import Showtime from "@/components/Showtime";
 import { IconArrowRight } from "@/components/icons";
 import { ARTIST_LIST } from "@/lib/artists";
-import { EVENT, PERFORMANCES, STAGES } from "@/data/lineup";
+import { EVENT, PERFORMANCES, STAGES, toDate } from "@/data/lineup";
 
 const siteUrl = "https://big-mountain-music-village-showtime.vercel.app";
 
@@ -32,6 +32,7 @@ const FAQS = [
 ];
 
 function EventStructuredData() {
+  const lastShowEnds = Math.max(...PERFORMANCES.map((p) => toDate(p.day, p.end).getTime()));
   const data = {
     "@context": "https://schema.org",
     "@type": "MusicEvent",
@@ -41,13 +42,19 @@ function EventStructuredData() {
     url: siteUrl,
     image: `${siteUrl}/posters/welcome.jpg`,
     startDate: `${EVENT.dates.sat}T13:30:00+07:00`,
-    endDate: `${EVENT.dates.sun}T00:30:00+07:00`,
+    endDate: new Date(lastShowEnds).toISOString(),
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: {
       "@type": "Place",
       name: EVENT.venue,
-      address: { "@type": "PostalAddress", addressCountry: "TH" },
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "ถนนธนะรัชต์",
+        addressLocality: "ปากช่อง",
+        addressRegion: "นครราชสีมา",
+        addressCountry: "TH",
+      },
     },
     performer: ARTIST_LIST.slice(0, 40).map((artist) => ({
       "@type": "MusicGroup",
@@ -62,14 +69,11 @@ function EventStructuredData() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "BMV Showtime",
-    url: siteUrl,
+    // ชื่อสำรองที่ Google ใช้แสดงแทน "Vercel" — ตัวสุดท้ายคือโดเมนตัวพิมพ์เล็ก
+    alternateName: ["Big Mountain Village Showtime", "big-mountain-music-village-showtime.vercel.app"],
+    url: `${siteUrl}/`,
     inLanguage: "th-TH",
     description: "เว็บช่วยดูตาราง Big Mountain Village และจัดตารางดูศิลปินที่ชอบ",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${siteUrl}/?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
   };
 
   const breadcrumb = {
@@ -108,7 +112,7 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8" aria-labelledby="seo-intro-title">
         <div className="max-w-3xl border-l-2 border-lime pl-5 sm:pl-7">
           <h2 id="seo-intro-title" className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-            ตารางคอนเสิร์ต Big Mountain Village 2026 ครบทุกเวที
+            ตาราง Big Mountain 2026 เวลาศิลปินครบทุกเวที
           </h2>
           <p className="mt-4 text-base leading-relaxed text-mute sm:text-lg">
             ดูเวลาแสดงของศิลปินในงาน Big Mountain Village 2026 ที่ฟาร์มโชคชัย 3 ได้ในหน้าเดียว รวมเวทีหมู่ 1–5 และ Silence Disco เลือกวัน ค้นหาศิลปิน เช็กเวลาที่ชนกัน แล้วกดดาวเพื่อสร้าง “ตารางของฉัน” พร้อมแชร์ให้เพื่อนได้ทันที

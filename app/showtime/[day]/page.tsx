@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/showtime/[day]">)
   if (!day) return {};
   const label = EVENT.dayLabel[day].th;
   return {
-    title: `ตารางคอนเสิร์ตวัน${label}`,
+    title: `ตาราง Big Mountain 2026 วัน${label}`,
     description: `ตารางเวลาแสดง Big Mountain Village 2026 วัน${label} ครบทุกเวที ค้นหาศิลปินและวางแผนดูคอนเสิร์ตได้ในหน้าเดียว`,
     alternates: { canonical: `/showtime/${day}` },
     openGraph: {
